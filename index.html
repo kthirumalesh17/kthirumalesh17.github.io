@@ -57,12 +57,11 @@ nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(6,6,18,0.8);bac
 .social-link:hover{background:rgba(124,58,237,.25);border-color:var(--accent2);color:var(--accent2);transform:translateY(-3px)}
 
 /* AVATAR */
-.hero-avatar{position:relative;flex-shrink:0}
-.avatar-ring{width:320px;height:320px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--pink),var(--cyan));padding:3px;animation:spin-ring 8s linear infinite}
-@keyframes spin-ring{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
-.avatar-inner{width:100%;height:100%;border-radius:50%;overflow:hidden;border:4px solid var(--bg);background:var(--bg3)}
-.avatar-inner img{width:100%;height:100%;object-fit:cover;object-position:center top}
-.avatar-badge{position:absolute;bottom:20px;right:0;background:linear-gradient(135deg,var(--green),#059669);color:#fff;padding:.4rem .9rem;border-radius:50px;font-size:.75rem;font-weight:700;box-shadow:0 4px 20px rgba(16,185,129,.4)}
+.hero-avatar{position:relative;flex-shrink:0;text-align:center}
+.avatar-wrap{position:relative;width:320px;height:380px;margin:0 auto}
+.hero-photo{width:300px;height:370px;object-fit:cover;object-position:center top;border-radius:30px;border:3px solid rgba(124,58,237,.4);box-shadow:0 0 40px rgba(124,58,237,.3),0 0 80px rgba(6,182,212,.1);position:relative;z-index:1;display:block;margin:0 auto}
+.avatar-glow{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:290px;height:360px;border-radius:30px;background:linear-gradient(135deg,rgba(124,58,237,.2),rgba(236,72,153,.1),rgba(6,182,212,.1));filter:blur(20px);z-index:0}
+.avatar-badge{display:inline-block;margin-top:1rem;background:linear-gradient(135deg,var(--green),#059669);color:#fff;padding:.45rem 1.1rem;border-radius:50px;font-size:.78rem;font-weight:700;box-shadow:0 4px 20px rgba(16,185,129,.4)}
 .floating-chip{position:absolute;background:rgba(11,11,30,.9);border:1px solid var(--border);padding:.5rem 1rem;border-radius:12px;font-size:.75rem;font-weight:600;backdrop-filter:blur(10px);white-space:nowrap}
 .chip-pytorch{top:30px;left:-30px;color:var(--accent2);animation:float-chip 4s ease-in-out infinite}
 .chip-python{bottom:60px;left:-40px;color:var(--cyan);animation:float-chip 4s ease-in-out infinite .5s}
@@ -175,7 +174,16 @@ section{padding:90px 6%;position:relative;z-index:1}
 footer{background:var(--bg);text-align:center;padding:2rem;border-top:1px solid var(--border);color:var(--text3);font-family:'Fira Code',monospace;font-size:.82rem;z-index:1;position:relative}
 footer span{color:var(--accent2)}
 
-/* SCROLL REVEAL */
+/* GALLERY */
+#gallery{background:var(--bg)}{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto;gap:1rem}
+.gallery-item{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--border);aspect-ratio:4/3;cursor:pointer}
+.gallery-item.big{grid-column:span 2;aspect-ratio:16/9}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:.4s;display:block}
+.gallery-item:hover img{transform:scale(1.08)}
+.gallery-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,6,18,.85) 0%,transparent 60%);display:flex;align-items:flex-end;padding:1rem 1.2rem;opacity:0;transition:.3s}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-overlay span{color:#fff;font-size:.85rem;font-weight:600}
+@media(max-width:768px){.gallery-grid{grid-template-columns:1fr 1fr}.gallery-item.big{grid-column:span 2}}
 .reveal{opacity:0;transform:translateY(30px);transition:.7s cubic-bezier(.4,0,.2,1)}
 .reveal.visible{opacity:1;transform:translateY(0)}
 
@@ -203,6 +211,7 @@ footer span{color:var(--accent2)}
     <li><a href="#experience">Experience</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#education">Education</a></li>
+    <li><a href="#gallery">Gallery</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <a href="mailto:22f3002981@ds.study.iitm.ac.in" class="hire-btn">🚀 Hire Me</a>
@@ -238,10 +247,9 @@ footer span{color:var(--accent2)}
       <div class="floating-chip chip-pytorch">🔥 PyTorch</div>
       <div class="floating-chip chip-python">🐍 Python</div>
       <div class="floating-chip chip-llm">🤖 LLMs</div>
-      <div class="avatar-ring">
-        <div class="avatar-inner">
-          <img src="assets/profile.jpg" alt="K Thirumalesh" loading="eager"/>
-        </div>
+      <div class="avatar-wrap">
+        <img src="assets/profile.jpg" alt="K Thirumalesh" class="hero-photo"/>
+        <div class="avatar-glow"></div>
       </div>
       <div class="avatar-badge">✓ Open to Work</div>
     </div>
@@ -421,6 +429,40 @@ footer span{color:var(--accent2)}
         <div class="cert-card reveal"><div class="cert-logo">🟠</div><div><div class="cert-name">AWS Cloud Practitioner Essentials</div><div class="cert-by">Amazon Web Services</div></div></div>
         <div class="cert-card reveal"><div class="cert-logo">🔵</div><div><div class="cert-name">Agentforce Specialist</div><div class="cert-by">Salesforce</div></div></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="sec-label">// GALLERY</div>
+  <h2 class="sec-title">Life in <span>Frames</span></h2>
+  <div class="sec-line"></div>
+  <p class="sec-desc">Moments from college, hackathons, internships and beyond.</p>
+  <div class="gallery-grid">
+    <div class="gallery-item big reveal">
+      <img src="assets/gallery1.jpg" alt="K Thirumalesh" loading="lazy"/>
+      <div class="gallery-overlay"><span>📸 Moments</span></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="assets/gallery2.jpg" alt="K Thirumalesh" loading="lazy"/>
+      <div class="gallery-overlay"><span>🎓 College Life</span></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="assets/gallery3.jpg" alt="K Thirumalesh" loading="lazy"/>
+      <div class="gallery-overlay"><span>🚀 Events</span></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="assets/gallery4.jpg" alt="K Thirumalesh" loading="lazy"/>
+      <div class="gallery-overlay"><span>💡 Hackathons</span></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="assets/gallery5.jpg" alt="K Thirumalesh" loading="lazy"/>
+      <div class="gallery-overlay"><span>🏆 Achievements</span></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="assets/profile.jpg" alt="K Thirumalesh" loading="lazy"/>
+      <div class="gallery-overlay"><span>👨‍💻 K Thirumalesh</span></div>
     </div>
   </div>
 </section>
